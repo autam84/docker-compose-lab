@@ -1,0 +1,22 @@
+services:
+  frontend:
+    build: ./frontend
+    container_name: compose-frontend
+    ports:
+      - "8081:80"
+    depends_on:
+      - backend
+    networks:
+      - app-network
+
+  backend:
+    build: ./backend
+    container_name: compose-backend
+    expose:
+      - "5000"
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge

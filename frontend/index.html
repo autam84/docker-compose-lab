@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Docker Compose Demo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="container">
+        <h1>Docker Compose Demo</h1>
+        <p>Frontend: Nginx</p>
+        <p>Backend: Python Flask</p>
+
+        <button onclick="checkBackend()">Check Backend API</button>
+
+        <div id="result">Waiting for API response...</div>
+    </main>
+
+    <script>
+        async function checkBackend() {
+            const result = document.getElementById("result");
+
+            try {
+                const response = await fetch("/api/");
+                const data = await response.json();
+
+                result.textContent = data.message;
+            } catch (error) {
+                result.textContent = "Could not connect to backend.";
+            }
+        }
+    </script>
+</body>
+</html>
